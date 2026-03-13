@@ -1,0 +1,28 @@
+<h1>{{name}} - Credibility Report</h1>
+
+<p>Total Violations: {{total}}</p>
+<p>Trust Score: {{score}}</p>
+
+<table>
+
+<tr>
+<th>Violation</th>
+<th>Duration</th>
+<th>Time</th>
+</tr>
+
+{% for row in logs %}
+
+<tr>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+<td>{{row[5]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/download_report/{{name}}" class="download-btn">
+Download PDF Report
+</a>

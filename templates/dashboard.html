@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<h2>Guardrail</h2>
+
+<a href="/dashboard">
+<i class="fa-solid fa-chart-line"></i> Dashboard
+</a>
+
+<a href="/report">
+<i class="fa-solid fa-file-lines"></i> Reports
+</a>
+
+<a href="/logout">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<h1>Live Violation Logs</h1>
+
+<div class="card">
+
+<form action="/delete_selected" method="POST">
+
+<table>
+
+<tr>
+<th>Select</th>
+<th>Name</th>
+<th>Branch</th>
+<th>College</th>
+<th>Violation</th>
+<th>Duration</th>
+<th>Time</th>
+</tr>
+
+{% for row in logs %}
+
+<tr>
+<td>
+<input type="checkbox" name="delete_ids" value="{{row[0]}}">
+</td>
+
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+<td>{{row[5]}}</td>
+<td>{{row[6]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<button type="submit">Delete Selected</button>
+
+</form>
+
+<br>
+
+<form action="/delete_all" method="GET">
+<button onclick="return confirm('Delete all records?')">
+Delete All Records
+</button>
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

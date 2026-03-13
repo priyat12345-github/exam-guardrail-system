@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Online Exam</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="/static/monitor.js"></script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<h2>Exam Guardrail</h2>
+
+<div class="nav-links">
+<a href="/">Exam</a>
+<a href="/admin">Admin</a>
+</div>
+
+</div>
+
+
+<!-- MAIN LAYOUT -->
+
+<div class="main-layout">
+
+<!-- LEFT SIDE -->
+
+<div class="left-panel">
+
+<div class="card">
+
+<h2>Student Details</h2>
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Branch</label>
+<input type="text" id="branch">
+
+<label>College</label>
+<input type="text" id="college">
+
+<button onclick="startExam()">Start Exam</button>
+
+</div>
+
+
+<!-- EXAM SECTION -->
+
+<div id="exam" class="card exam-card" style="display:none">
+
+<div id="exam-header">
+
+<div class="timer-box">
+⏱ Time Left
+<span id="time">30:00</span>
+</div>
+
+<div class="progress-container">
+<div id="progress-bar"></div>
+</div>
+
+</div>
+
+
+<h2>Exam Questions</h2>
+
+<h3>1. What does AI stand for?</h3>
+
+<label><input type="radio" name="q1"> Artificial Intelligence</label>
+<label><input type="radio" name="q1"> Automated Internet</label>
+<label><input type="radio" name="q1"> Advanced Interface</label>
+<label><input type="radio" name="q1"> None of the above</label>
+
+<br><br>
+
+<h3>2. Which language is mostly used for Machine Learning?</h3>
+
+<label><input type="radio" name="q2"> Python</label>
+<label><input type="radio" name="q2"> HTML</label>
+<label><input type="radio" name="q2"> CSS</label>
+<label><input type="radio" name="q2"> PHP</label>
+
+<br><br>
+
+<h3>3. Which of the following is a type of Machine Learning?</h3>
+
+<label><input type="radio" name="q3"> Supervised Learning</label>
+<label><input type="radio" name="q3"> Unsupervised Learning</label>
+<label><input type="radio" name="q3"> Reinforcement Learning</label>
+<label><input type="radio" name="q3"> All of the above</label>
+
+<br><br>
+
+<h3>4. Which company developed TensorFlow?</h3>
+
+<label><input type="radio" name="q4"> Google</label>
+<label><input type="radio" name="q4"> Microsoft</label>
+<label><input type="radio" name="q4"> Amazon</label>
+<label><input type="radio" name="q4"> IBM</label>
+
+<br><br>
+
+<h3>5. What is the main goal of Artificial Intelligence?</h3>
+
+<label><input type="radio" name="q5"> To replace humans</label>
+<label><input type="radio" name="q5"> To simulate human intelligence</label>
+<label><input type="radio" name="q5"> To build hardware</label>
+<label><input type="radio" name="q5"> To create websites</label>
+
+<br><br>
+
+<h3>6. Explain Artificial Intelligence with real-world examples.</h3>
+<textarea rows="5"></textarea>
+
+<br><br>
+
+<h3>7. Explain the difference between AI and Machine Learning.</h3>
+<textarea rows="5"></textarea>
+
+<br><br>
+
+<h3>8. What are applications of AI in modern technology?</h3>
+<textarea rows="5"></textarea>
+
+<br><br>
+
+<button onclick="submitExam()">Submit Exam</button>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+
+<div class="right-panel">
+
+<div class="camera-box">
+<video id="camera" autoplay playsinline></video>
+</div>
+
+<div id="chatbot">
+
+<div id="chat-header">Exam Assistant</div>
+
+<div id="chat-messages"></div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="popup" class="popup"></div>
+
+<script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+<script src="{{ url_for('static', filename='camera.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<h2>Guardrail</h2>
+
+<a href="/dashboard">
+<i class="fa-solid fa-chart-line"></i> Dashboard
+</a>
+
+<a href="/report">
+<i class="fa-solid fa-file-lines"></i> Reports
+</a>
+
+<a href="/logout">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+</div>
+
+
+<div class="main">
+
+<h1>Student Credibility Overview</h1>
+<div class="student-grid">
+
+{% for s in students %}
+
+<div class="student-card">
+
+<a href="/student/{{s[0]}}" class="student-name">
+{{s[0]}}
+</a>
+
+<canvas id="chart{{loop.index}}" width="150" height="150"></canvas>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+let studentsData = JSON.parse('{{ students|tojson|safe }}');
+
+studentsData.forEach((s, i) => {
+
+    let violations = s[1];
+    let trust = 100 - (violations * 10);
+
+    let ctx = document.getElementById("chart" + (i+1));
+
+    new Chart(ctx, {
+        type: 'pie',
+
+        data: {
+            labels: ['Violations', 'Trust Score'],
+            datasets: [{
+                data: [violations, trust],
+                backgroundColor: ['#e74c3c', '#2ecc71']
+            }]
+        },
+
+        options:{
+            responsive:false
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
